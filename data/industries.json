@@ -1,0 +1,122 @@
+{
+  "SaaS": {
+    "common_pain_points": [
+      {
+        "description": "High customer churn rate",
+        "category": "Revenue"
+      },
+      {
+        "description": "Long sales cycles",
+        "category": "Sales"
+      },
+      {
+        "description": "Product-market fit challenges",
+        "category": "Product"
+      },
+      {
+        "description": "Customer onboarding complexity",
+        "category": "Operations"
+      },
+      {
+        "description": "Feature bloat vs simplicity balance",
+        "category": "Product"
+      }
+    ]
+  },
+  "E-commerce": {
+    "common_pain_points": [
+      {
+        "description": "Shopping cart abandonment",
+        "category": "Revenue"
+      },
+      {
+        "description": "Inventory management complexity",
+        "category": "Operations"
+      },
+      {
+        "description": "Customer acquisition costs",
+        "category": "Marketing"
+      },
+      {
+        "description": "Supply chain disruptions",
+        "category": "Operations"
+      }
+    ]
+  },
+  "Fintech": {
+    "common_pain_points": [
+      {
+        "description": "Regulatory compliance burden",
+        "category": "Legal"
+      },
+      {
+        "description": "Security and fraud prevention",
+        "category": "Technology"
+      },
+      {
+        "description": "Customer trust building",
+        "category": "Marketing"
+      },
+      {
+        "description": "Integration with legacy banking systems",
+        "category": "Technology"
+      }
+    ]
+  },
+  "Healthcare": {
+    "common_pain_points": [
+      {
+        "description": "Patient data privacy compliance",
+        "category": "Legal"
+      },
+      {
+        "description": "Interoperability between systems",
+        "category": "Technology"
+      },
+      {
+        "description": "Staff training and adoption",
+        "category": "Operations"
+      }
+    ]
+  },
+  "Manufacturing": {
+    "common_pain_points": [
+      {
+        "description": "Supply chain visibility",
+        "category": "Operations"
+      },
+      {
+        "description": "Quality control consistency",
+        "category": "Operations"
+      },
+      {
+        "description": "Equipment downtime",
+        "category": "Operations"
+      },
+      {
+        "description": "Workforce skill gaps",
+        "category": "HR"
+      }
+    ]
+  },
+  "Logistics": {
+    "common_pain_points": [
+      {
+        "description": "Route optimization",
+        "category": "Operations"
+      },
+      {
+        "description": "Real-time tracking accuracy",
+        "category": "Technology"
+      },
+      {
+        "description": "Last-mile delivery costs",
+        "category": "Operations"
+      },
+      {
+        "description": "Driver shortage and retention",
+        "category": "HR"
+      }
+    ]
+  }
+}
