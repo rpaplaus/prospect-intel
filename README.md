@@ -109,10 +109,10 @@ MIT
 ## 👤 Author
 
 Rodrigo Paplauskas
-- Portfolio: [your-portfolio-url]
+- Portfolio: [www.paplauskas.com.br]
 - GitHub: [@rpaplaus](https://github.com/rpaplaus)
-- LinkedIn: [your-linkedin]
+- LinkedIn: [https://www.linkedin.com/in/rodrigo-paplauskas-68075534/]
 
 ## 🙏 Acknowledgments
 
-Built as part of a career transition project from Sound Design to Software Engineering.
+Created to practice programming in Python using APIs. LLMs
