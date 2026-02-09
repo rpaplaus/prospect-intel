@@ -30,21 +30,26 @@ logger = setup_logger(__name__)
 @app.command()
 def research(
     company_name: str = typer.Argument(..., help="Name of the company to research"),
-    industry: Optional[str] = typer.Option(None, "--industry", "-i", help="Industry sector (e.g., SaaS, E-commerce)"),
-    output: Optional[Path] = typer.Option(None, "--output", "-o", help="Output file path (default: auto-generated)"),
+    industry: str = typer.Option("", "--industry", "-i", help="Industry sector (e.g., SaaS, E-commerce)"),
+    output: str = typer.Option("", "--output", "-o", help="Output file path (default: auto-generated)"),
     debug: bool = typer.Option(False, "--debug", help="Enable debug logging")
 ):
     """
     Research a prospect company and generate a sales briefing.
     
     Example:
-        prospect-intel research "Acme Corp" --industry "SaaS"
+        prospect-intel research "Acme Corp" --industry SaaS
+        prospect-intel research Shopify --industry "E-commerce"
     """
     
     if debug:
         logger.setLevel("DEBUG")
     
     console.print(f"\n[bold blue]🎯 Researching: {company_name}[/bold blue]\n")
+    
+    # Convert empty string to None
+    industry_value = industry if industry else None
+    output_path = Path(output) if output else None
     
     try:
         with Progress(
@@ -56,7 +61,7 @@ def research(
             # Step 1: Collect company data
             task1 = progress.add_task("🏢 Gathering company information...", total=None)
             company_collector = CompanyInfoCollector()
-            company_profile = company_collector.collect(company_name, industry)
+            company_profile = company_collector.collect(company_name, industry_value)
             progress.update(task1, completed=True)
             console.print(f"✓ Company data collected: {company_profile.name}")
             
@@ -70,7 +75,7 @@ def research(
             # Step 3: AI Analysis
             task3 = progress.add_task("🤖 Analyzing with AI...", total=None)
             analyzer = LLMAnalyzer()
-            pain_points = analyzer.identify_pain_points(company_profile, news_articles, industry)
+            pain_points = analyzer.identify_pain_points(company_profile, news_articles, industry_value)
             ice_breakers = analyzer.generate_ice_breakers(company_profile, news_articles)
             progress.update(task3, completed=True)
             console.print(f"✓ Identified {len(pain_points)} pain points")
@@ -81,25 +86,25 @@ def research(
             generator = BriefingGenerator()
             
             # Determine output path
-            if output is None:
+            if output_path is None:
                 timestamp = datetime.now().strftime("%Y-%m-%d")
                 safe_name = company_name.lower().replace(" ", "-").replace(".", "")
-                output = Path(settings.output_dir) / f"{safe_name}-{timestamp}.md"
+                output_path = Path(settings.output_dir) / f"{safe_name}-{timestamp}.md"
             
-            output.parent.mkdir(parents=True, exist_ok=True)
+            output_path.parent.mkdir(parents=True, exist_ok=True)
             
             briefing = generator.generate(
                 company_profile,
                 news_articles,
                 pain_points,
                 ice_breakers,
-                output_path=output
+                output_path=output_path
             )
             progress.update(task4, completed=True)
         
         # Success message
         console.print(f"\n[bold green]✅ Research complete![/bold green]")
-        console.print(f"📄 Briefing saved: [cyan]{output}[/cyan]\n")
+        console.print(f"📄 Briefing saved: [cyan]{output_path}[/cyan]\n")
         
         # Preview
         console.print("[bold]Preview:[/bold]")
